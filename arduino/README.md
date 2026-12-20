@@ -12,6 +12,9 @@ In Vs code:
 Arduino: Upload Alt + Ctrl + U
 Arduino: Verify Alt + Ctrl + R
 
+# Comments
+- The Arduino toolchain requires a sketch's main .ino file to have the same name as the folder it's in. 
+
 
 
 

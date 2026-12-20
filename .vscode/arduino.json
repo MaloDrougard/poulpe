@@ -2,5 +2,5 @@
     "port": "/dev/ttyACM1",
     "board": "arduino:avr:uno",
     "programmer": "avrisp",
-    "sketch": "poulpe.ino"
+    "sketch": "arduino/arduino.ino"
 }
