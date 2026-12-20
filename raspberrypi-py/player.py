@@ -204,14 +204,7 @@ def interactive():
 if __name__ == "__main__":
     
     logger.info("start ...")
-    # setup the arduino serial connection -> needed to communicate with arduino
-    
-    
-    #arduinocomm.setup()
 
-    time.sleep(1)  # wait for the serial connection to be established
-    
     interactive()
     
-    arduinocomm.setdown()
     logger.info('Exiting ...')
