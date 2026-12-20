@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify
+from flask_cors import CORS  
 from myglobal import logger
 import arduinocomm
 import threading
@@ -12,6 +13,8 @@ curl -X POST -H "Content-Type: application/json" \
 
 
 app = Flask(__name__)
+# to manage cross origin serving on browser (the HTTP OPTION need to be served)
+CORS(app)     
 
 @app.route('/command', methods=['POST'])
 def handle_command():

@@ -5,20 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>API Request Buttons</title>
     <script>
-        const baseUrl = 'http://192.168.1.13/';
+        const baseUrl = ' http://localhost:5001/command';
 
-        function makeApiRequest(endpoint) {
-            fetch(baseUrl + endpoint)
-                .then(response => response.json())
-                .then(data => {
+        async function sendCmd(payload) {
+            const res = await fetch(baseUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+                });
+
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return await res.json();   // or res.text() if the server doesn't return JSON
+        }
+
+        function makeApiRequest(payload) {
+            sendCmd(payload)
+             .then(data => {
                     console.log(data);
                     document.getElementById('apiResult').innerText = JSON.stringify(data, null, 2);
                 })
-                .catch(error => {
+            .catch(error => {
                     console.error('Error:', error);
                     document.getElementById('apiResult').innerText = 'Error: ' + error;
                 });
-        }
+}
+
+
+
     </script>
     <style>
         * {
@@ -100,29 +113,24 @@
     <div class="pump-container">
         <div class="pump-item">
             <input type="number" id="input1" placeholder="Enter number" value="5">
-            <button id="button1" onclick="makeApiRequest('setpompe?p=0&t=' + document.getElementById('input1').value)">EAU (5)</button>
-            <button id="cancelbutton1" class="cancelbutton" onclick="makeApiRequest('setpompe?p=0&t=0')">Reset</button>
+            <button id="button1" onclick="makeApiRequest({'action':'set_pompe','p':0,'t': Number(document.getElementById('input1').value) })">EAU (5)</button>
+            <button id="cancelbutton1" class="cancelbutton" onclick="makeApiRequest({'action':'set_pompe','p':0,'t':0 })">Reset</button>
         </div>
         <div class="pump-item">
             <input type="number" id="input2" placeholder="Enter number" value="5">
-            <button id="button2" onclick="makeApiRequest('setpompe?p=1&t=' + document.getElementById('input2').value)">HUILE (6)</button>
-            <button id="cancelbutton1" class="cancelbutton" onclick="makeApiRequest('setpompe?p=1&t=0')">Reset</button>
+            <button id="button2" onclick="makeApiRequest({'action':'set_pompe','p':1,'t': Number(document.getElementById('input2').value) })">HUILE (6)</button>
+            <button id="cancelbutton1" class="cancelbutton" onclick="makeApiRequest({'action':'set_pompe','p':1,'t': 0})">Reset</button>
         </div>
         <div class="pump-item">
             <input type="number" id="input3" placeholder="Enter number" value="5">
-            <button id="button3" onclick="makeApiRequest('setpompe?p=2&t=' + document.getElementById('input3').value)">ASPIRATION (7)</button>
-            <button id="cancelbutton1" class="cancelbutton" onclick="makeApiRequest('setpompe?p=2&t=0')">Reset</button>
+            <button id="button3" onclick="makeApiRequest({'action':'set_pompe','p':2,'t': Number(document.getElementById('input3').value) })">ASPIRATION (7)</button>
+            <button id="cancelbutton1" class="cancelbutton" onclick="makeApiRequest({'action':'set_pompe','p':2,'t': 0})">Reset</button>
         </div>
         <div class="pump-item">
             <input type="number" id="input4" placeholder="Enter number" value="5">
-            <button id="button4" onclick="makeApiRequest('setpompe?p=3&t=' + document.getElementById('input4').value)">REMOUS (8)</button>
-            <button id="cancelbutton1" class="cancelbutton" onclick="makeApiRequest('setpompe?p=3&t=0')">Reset</button>
+            <button id="button4" onclick="makeApiRequest({'action':'set_pompe','p':3,'t': Number(document.getElementById('input4').value) })">REMOUS (8)</button>
+            <button id="cancelbutton1" class="cancelbutton" onclick="makeApiRequest({'action':'set_pompe','p':3,'t': 0})">Reset</button>
         </div>
-    </div>
-    <div class="drop-container">
-        <button class="drop-item" id="dropC" onclick="makeApiRequest('stepper?r=2')">COULEUR</button>
-        <button class="drop-item" id="dropM" onclick="makeApiRequest('stepper?reset')">MEDIUM</button>
-        <button class="drop-item" id="dropA" onclick="makeApiRequest('stepper?r=-2')">ALCHOL</button>
     </div>
     <div id="apiResult"></div>
 </body>

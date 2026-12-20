@@ -1,9 +1,9 @@
-dernière ajout:
-- picam.py pour l'utilisation des cam ISC rasberry
 
-prochaines étapes:
-- création des filtres
-- connection du clavier midi
+
+# Fake Arduino on the laptop
+it create a fake serial port. every thing recieved on ttyFAKE0 is simply outputed on ttFAKE1
+
+$ socat -d -d pty,raw,echo=0,link=/tmp/ttyFAKE0 pty,raw,echo=0,link=/tmp/ttyFAKE1
 
 
 
