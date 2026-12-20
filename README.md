@@ -1,12 +1,3 @@
-
-# PYTHON
-
-The keyboard HMI needs to run as root because it listen to all keyboard events:
-
-$ sudo python3 py-keyboard-hmi/main.py
-
-
-
 # RASBERRY
 
 Connect to rasberry via Wireless:
