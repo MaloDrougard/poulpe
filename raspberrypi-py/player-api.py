@@ -3,6 +3,7 @@ from flask_cors import CORS
 import myglobal
 from myglobal import logger
 import player
+import threading
 
 
 """
@@ -12,11 +13,13 @@ curl -X POST -H "Content-Type: application/json" \
   http://localhost:5002/command
 """
 
-    
+
+play_thread = None
+play_lock = threading.Lock()
 
 app = Flask(__name__)
 # to manage cross origin serving on browser (the HTTP OPTION need to be served)
-CORS(app)     
+CORS(app)
 
 @app.route('/command', methods=['POST'])
 def handle_command():
@@ -38,14 +41,20 @@ def handle_command():
         
         if action == "play":
             f = data.get("file")
-            
-            logger.info(f"PLAYER API: play file: {f}")
-            choral = player.Choral()
-            choral.setup_from_csv(myglobal.partition_folder() / "csvs" / f)
-            choral.play()
+                        
+            global play_thread
+            with play_lock:
+                if play_thread and play_thread.is_alive():
+                    return jsonify({"status": "error", "message": "Already playing"}), 401
              
+                logger.info(f"PLAYER API: play file in a separated thread: {f}")
+                choral = player.Choral()
+                choral.setup_from_csv(myglobal.partition_folder() / "csvs" / f)
+                play_thread = threading.Thread(target=choral.play, daemon=True)
+                play_thread.start()
+                
             return jsonify({
-                "status": "success"
+                "status": "play started"
             }), 200
             
         else:
