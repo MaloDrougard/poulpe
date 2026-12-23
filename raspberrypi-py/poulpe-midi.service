@@ -7,8 +7,8 @@ Wants=graphical.target
 Type=simple
 User=makem
 Group=makem
-WorkingDirectory=/home/makem/poulpe/py-keyboard-hmi
-ExecStart=python3 /home/makem/poulpe/py-keyboard-hmi/midi.py
+WorkingDirectory=/home/makem/poulpe/raspberrypi-py
+ExecStart=python3 /home/makem/poulpe/raspberrypi-py/midi.py
 
 
 [Install]

@@ -7,9 +7,9 @@ Wants=graphical.target
 Type=simple
 User=makem
 Group=makem
-WorkingDirectory=/home/makem/poulpe/py-keyboard-hmi
-ExecStart=python3 /home/makem/poulpe/py-keyboard-hmi/arduino-api.py
+WorkingDirectory=/home/makem/poulpe/raspberrypi-py
+ExecStart=python3 /home/makem/poulpe/raspberrypi-py/arduino-api.py
 
 
 [Install]
-WantedBy=graphical.target
+WantedBy=graphical.targetar 
