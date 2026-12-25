@@ -16,6 +16,7 @@ Installation:
 ```bash
 sudo cp ./poulpe-*.service /etc/systemd/system/
 sudo systemctl daemon-reload
+sudo systemctl restart poulpe-*
 sudo systemctl status poulpe-*.service
 ```
 

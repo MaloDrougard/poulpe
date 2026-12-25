@@ -22,7 +22,7 @@ def partition_folder():
     return Path(__file__).resolve().parent / "partitions"
 
 # Configure logging
-logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s')
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
 logger = logging.getLogger("poulpe")
 syslog_handler = SysLogHandler(address = '/dev/log')
