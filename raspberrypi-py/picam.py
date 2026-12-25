@@ -20,13 +20,13 @@ class Capture2Fullscreen():
         # message queue to recieve info from other THREAD
         self.messages = messages
 
-        self.width = 1920
-        self.height = 1080
+        self.width = 1280
+        self.height = 720
 
         
-        self.enable_h_filter = False
+        self.enable_h_filter = True
         self.hue = 0.5
-        self.enable_s_filter = False
+        self.enable_s_filter = True
         self.saturation = 1.5
         self.enable_b_filter = False
         self.brightness = 0.5
@@ -148,9 +148,9 @@ class Capture2Fullscreen():
         if filter_id == "brightness":
             self.brightness = int((value - 63) * 200 / 128)
         elif filter_id == "hue":
-            self.hue = int((value - 63) * 180 / 128)
+            self.hue = int(value)
         elif filter_id == "saturation":
-            self.saturation = value / 64.0
+            self.saturation = value / 8.0
         elif filter_id == "red":
             self.red = value / 64.0
         elif filter_id == "green":

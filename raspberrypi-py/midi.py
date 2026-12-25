@@ -15,7 +15,7 @@ midi_handlers = {
 }
 
 map_contol_to_filter_value = {
-    1 : "hue",
+    1 : None, #"hue",
     2 : "saturation",
     3 : "brightness",
     4 : None,
@@ -26,37 +26,62 @@ map_contol_to_filter_value = {
 }
 
 map_note_on_to_filter_action = {
-    120 : {"action": "filter_group_on", "filter_group_id": "h"},
-    121 : {"action": "filter_group_on", "filter_group_id": "s"},
-    122 : {"action": "filter_group_on", "filter_group_id": "b"},
+    #120 : {"action": "filter_group_on", "filter_group_id": "h"},
+    #121 : {"action": "filter_group_on", "filter_group_id": "s"},
+    #122 : {"action": "filter_group_on", "filter_group_id": "b"},
     
-    124 : {"action": "filter_group_on", "filter_group_id": "r"},
-    125 : {"action": "filter_group_on", "filter_group_id": "g"},
-    126 : {"action": "filter_group_on", "filter_group_id": "blue"},
+    #124 : {"action": "filter_group_on", "filter_group_id": "r"},
+    #125 : {"action": "filter_group_on", "filter_group_id": "g"},
+    #126 : {"action": "filter_group_on", "filter_group_id": "blue"},
+
+    48: {"action": "set_value", "filter_id": "hue", "value": -180},
+    49: {"action": "set_value", "filter_id": "hue", "value": -165},
+    51: {"action": "set_value", "filter_id": "hue", "value": -150},
+    50: {"action": "set_value", "filter_id": "hue", "value": -135},
+    52: {"action": "set_value", "filter_id": "hue", "value": -120},
+    53: {"action": "set_value", "filter_id": "hue", "value": -105},
+    54: {"action": "set_value", "filter_id": "hue", "value": -90},
+    56: {"action": "set_value", "filter_id": "hue", "value": -75},
+    57: {"action": "set_value", "filter_id": "hue", "value": -60},
+    58: {"action": "set_value", "filter_id": "hue", "value": -45},
+    59: {"action": "set_value", "filter_id": "hue", "value": -30},
+    60: {"action": "set_value", "filter_id": "hue", "value": -15},
+    61: {"action": "set_value", "filter_id": "hue", "value": 0},
+    62: {"action": "set_value", "filter_id": "hue", "value": 15},
+    63: {"action": "set_value", "filter_id": "hue", "value": 30},
+    64: {"action": "set_value", "filter_id": "hue", "value": 45},
+    65: {"action": "set_value", "filter_id": "hue", "value": 60},
+    66: {"action": "set_value", "filter_id": "hue", "value": 75},
+    67: {"action": "set_value", "filter_id": "hue", "value": 90},
+    68: {"action": "set_value", "filter_id": "hue", "value": 105},
+    69: {"action": "set_value", "filter_id": "hue", "value": 120},
+    70: {"action": "set_value", "filter_id": "hue", "value": 135},
+    71: {"action": "set_value", "filter_id": "hue", "value": 150},
+    72: {"action": "set_value", "filter_id": "hue", "value": 165}
 }
 
 map_note_off_to_filter_action = {
-    120 : {"action": "filter_group_off", "filter_group_id": "h"},
-    121 : {"action": "filter_group_off", "filter_group_id": "s"},
-    122 : {"action": "filter_group_off", "filter_group_id": "b"},
+    # 120 : {"action": "filter_group_off", "filter_group_id": "h"},
+    # 121 : {"action": "filter_group_off", "filter_group_id": "s"},
+    # 122 : {"action": "filter_group_off", "filter_group_id": "b"},
     
-    124 : {"action": "filter_group_off", "filter_group_id": "r"},
-    125 : {"action": "filter_group_off", "filter_group_id": "g"},
-    126 : {"action": "filter_group_off", "filter_group_id": "blue"}
+    # 124 : {"action": "filter_group_off", "filter_group_id": "r"},
+    # 125 : {"action": "filter_group_off", "filter_group_id": "g"},
+    # 126 : {"action": "filter_group_off", "filter_group_id": "blue"}
  }
 
 map_note_on_to_arduino_action = {
-    48 : {"action": "set_pompe", "p": 0 , "t": 20},
-    52 : {"action": "set_pompe", "p": 1 , "t": 20},
-    55 : {"action": "set_pompe", "p": 2 , "t": 20},
-    59 : {"action": "set_pompe", "p": 3 , "t": 20}
+    # 48 : {"action": "set_pompe", "p": 0 , "t": 20},
+    120 : {"action": "set_pompe", "p": 1 , "t": 20},
+    # 55 : {"action": "set_pompe", "p": 2 , "t": 20},
+    # 59 : {"action": "set_pompe", "p": 3 , "t": 20}
 }
 
 map_note_off_to_arduino_action = {
-    48 : {"action": "set_pompe", "p": 0 , "t": 0},
-    52 : {"action": "set_pompe", "p": 1 , "t": 0},
-    55 : {"action": "set_pompe", "p": 2 , "t": 0},
-    59 : {"action": "set_pompe", "p": 3 , "t": 0}
+#     48 : {"action": "set_pompe", "p": 0 , "t": 0},    
+    120 : {"action": "set_pompe", "p": 1 , "t": 0},
+#     55 : {"action": "set_pompe", "p": 2 , "t": 0},
+#     59 : {"action": "set_pompe", "p": 3 , "t": 0}
 }
 
 
