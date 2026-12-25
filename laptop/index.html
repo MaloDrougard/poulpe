@@ -138,6 +138,10 @@
             background-color: rgb(20, 70, 14);
         }
 
+        #player-stop button {
+            background-color: rgb(204, 81, 43);
+        }
+
 
     </style>
 </head>
@@ -177,8 +181,8 @@
         <div class="player-item">
             <button id="button3" onclick="makeApiRequestPlayer({'action':'play','file': 'routine-1.csv'})">ASPIRATION (7)</button>
          </div>
-        <div class="player-item">
-            <button id="button4" onclick="makeApiRequestPlayer({'action':'play','file': 'routine-1.csv'})">REMOUS (8)</button>
+        <div class="player-item" id="player-stop">
+            <button id="button4" onclick="makeApiRequestPlayer({'action':'stop'})">STOP</button>
         </div>
     </div>
 

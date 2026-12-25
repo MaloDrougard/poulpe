@@ -1,5 +1,5 @@
 import mido
-from myglobal import logger, display_api, arduino_api
+from myglobal import logger, display_api, arduino_api, player_api
 import requests
 
 
@@ -48,16 +48,25 @@ map_note_off_to_filter_action = {
 map_note_on_to_arduino_action = {
     48 : {"action": "set_pompe", "p": 0 , "t": 20},
     52 : {"action": "set_pompe", "p": 1 , "t": 20},
-    #55 : {"action": "set_pompe", "p": 2 , "t": 20},
-    55 : {"action": "set_pompe", "p": 3 , "t": 20}
+    55 : {"action": "set_pompe", "p": 2 , "t": 20},
+    59 : {"action": "set_pompe", "p": 3 , "t": 20}
 }
 
 map_note_off_to_arduino_action = {
     48 : {"action": "set_pompe", "p": 0 , "t": 0},
     52 : {"action": "set_pompe", "p": 1 , "t": 0},
-    #55 : {"action": "set_pompe", "p": 2 , "t": 0},
-    55 : {"action": "set_pompe", "p": 3 , "t": 0}
+    55 : {"action": "set_pompe", "p": 2 , "t": 0},
+    59 : {"action": "set_pompe", "p": 3 , "t": 0}
 }
+
+
+map_note_on_to_player_action = {
+    123 : {"action": "play", "file": "cocktail.csv"}
+}
+
+map_note_off_to_player_action = {
+}
+
 
 
 def note_off_change(msg):
@@ -75,7 +84,13 @@ def note_off_change(msg):
             url = display_api() + "/filter"
             logger.info(f"midi: send: {url}, json={action_filter}")
             requests.post(url, json=action_filter)    
-            
+
+        action_player = map_note_off_to_player_action.get(msg.note)
+        if action_player:
+            url = player_api() + "/command"
+            logger.info(f"midi: send: {url}, json={action_player}")
+            requests.post(url, json=action_player)
+
     except Exception as e:
         logger.error(f"Error sending note off message: {e}")
 
@@ -95,7 +110,13 @@ def note_on_change(msg):
             url = arduino_api() + "/command"
             logger.info(f"midi: send: {url}, json={action_arduino}")
             requests.post(url, json=action_arduino)
-            
+        
+        action_player = map_note_on_to_player_action.get(msg.note)
+        if action_player:
+            url = player_api() + "/command"
+            logger.info(f"midi: send: {url}, json={action_player}")
+            requests.post(url, json=action_player)
+
     except Exception as e:
         logger.error(f"Error sending note on message: {e}")
 
