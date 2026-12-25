@@ -12,4 +12,4 @@ ExecStart=python3 /home/makem/poulpe/raspberrypi-py/player-api.py
 
 
 [Install]
-WantedBy=graphical.targetar 
+WantedBy=graphical.target
