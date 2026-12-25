@@ -150,22 +150,22 @@
     <div class="pump-container">
         <div class="pump-item">
             <input type="number" id="input1" placeholder="Enter number" value="5">
-            <button id="button1" onclick="makeApiRequestArduino({'action':'set_pompe','p':0,'t': Number(document.getElementById('input1').value) })">EAU (5)</button>
+            <button id="button1" onclick="makeApiRequestArduino({'action':'set_pompe','p':0,'t': Number(document.getElementById('input1').value) })">APEROL (5)</button>
             <button id="cancelbutton1" class="cancelbutton" onclick="makeApiRequestArduino({'action':'set_pompe','p':0,'t':0 })">Reset</button>
         </div>
         <div class="pump-item">
             <input type="number" id="input2" placeholder="Enter number" value="5">
-            <button id="button2" onclick="makeApiRequestArduino({'action':'set_pompe','p':1,'t': Number(document.getElementById('input2').value) })">HUILE (6)</button>
+            <button id="button2" onclick="makeApiRequestArduino({'action':'set_pompe','p':1,'t': Number(document.getElementById('input2').value) })">REMOUS (6)</button>
             <button id="cancelbutton1" class="cancelbutton" onclick="makeApiRequestArduino({'action':'set_pompe','p':1,'t': 0})">Reset</button>
         </div>
         <div class="pump-item">
             <input type="number" id="input3" placeholder="Enter number" value="5">
-            <button id="button3" onclick="makeApiRequestArduino({'action':'set_pompe','p':2,'t': Number(document.getElementById('input3').value) })">ASPIRATION (7)</button>
+            <button id="button3" onclick="makeApiRequestArduino({'action':'set_pompe','p':2,'t': Number(document.getElementById('input3').value) })">VIDENANGE (7)</button>
             <button id="cancelbutton1" class="cancelbutton" onclick="makeApiRequestArduino({'action':'set_pompe','p':2,'t': 0})">Reset</button>
         </div>
         <div class="pump-item">
             <input type="number" id="input4" placeholder="Enter number" value="5">
-            <button id="button4" onclick="makeApiRequestArduino({'action':'set_pompe','p':3,'t': Number(document.getElementById('input4').value) })">REMOUS (8)</button>
+            <button id="button4" onclick="makeApiRequestArduino({'action':'set_pompe','p':3,'t': Number(document.getElementById('input4').value) })">EAU (8)</button>
             <button id="cancelbutton1" class="cancelbutton" onclick="makeApiRequestArduino({'action':'set_pompe','p':3,'t': 0})">Reset</button>
         </div>
     </div>
@@ -173,7 +173,7 @@
 
     <div class="player-container">
         <div class="player-item">
-            <button id="button1" onclick="makeApiRequestPlayer({'action':'play','file': 'routine-1.csv'})">PLAY routine-1 </button>
+            <button id="button1" onclick="makeApiRequestPlayer({'action':'play','file': 'cocktail.csv'})">PLAY cocktail </button>
         </div>
         <div class="player-item">
             <button id="button2" onclick="makeApiRequestPlayer({'action':'play','file': 'temp1.csv'})">PLAY temp1</button>
